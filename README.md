@@ -1,70 +1,209 @@
-# Getting Started with Create React App
+# Claude Certified Architect Foundations - Study Tool
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An interactive study tool designed to help you prepare for the Claude Certified Architect Foundations exam. This application provides comprehensive flashcards, practice quizzes, and anti-pattern references covering all key domains of Claude development.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Interactive Flashcards (72 cards)**: Study cards organized by domain with progress tracking
+  - Agentic Architecture
+  - Tool Design & MCP
+  - Claude Code
+  - Claude Code CI/CD
+  - Prompt Engineering
+  - Context & Reliability
 
-### `npm start`
+- **Practice Quiz (40 questions)**: Exam-style questions with detailed explanations
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Anti-Patterns Reference (30 patterns)**: Common mistakes with correct approaches
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Progress Tracking**: Track mastered cards and items to review
 
-### `npm test`
+- **Domain Filtering**: Focus on specific topics or study all domains together
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Prerequisites
 
-### `npm run build`
+Before you begin, ensure you have the following installed on your system:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Node.js**: Version 14.0 or higher
+- **npm**: Version 6.0 or higher (comes with Node.js)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+To check your current versions:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+node --version
+npm --version
+```
 
-### `npm run eject`
+## Installation
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Clone the repository:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+git clone <repository-url>
+cd repaso-claude
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. Install dependencies:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install
+```
+
+This will install all required packages including:
+- React 19.2.5
+- React DOM 19.2.5
+- Testing libraries (@testing-library/react, @testing-library/jest-dom, @testing-library/user-event)
+- Web Vitals
+
+## Running the Application
+
+### Development Mode
+
+Start the development server:
+
+```bash
+npm start
+```
+
+The application will open automatically in your default browser at [http://localhost:3000](http://localhost:3000).
+
+Features in development mode:
+- Hot reloading (page automatically refreshes when you make changes)
+- Error overlay in the browser for debugging
+- Lint warnings in the console
+
+### Production Build
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+This command:
+- Creates a `build` folder with production-ready files
+- Minifies and optimizes all assets
+- Generates hashed filenames for cache busting
+- Optimizes React for best performance
+
+To test the production build locally:
+
+```bash
+npx serve -s build
+```
+
+## Testing
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+This launches the test runner in interactive watch mode. Tests will automatically re-run when you modify files.
+
+Press `a` to run all tests or `q` to quit the test runner.
+
+## Project Structure
+
+```
+repaso-claude/
+├── public/              # Static files
+│   ├── index.html       # HTML template
+│   ├── manifest.json    # PWA manifest
+│   └── robots.txt       # SEO robots file
+├── src/                 # Source files
+│   ├── App.js           # Main application component
+│   ├── App.css          # Application styles
+│   ├── index.js         # Application entry point
+│   ├── index.css        # Global styles
+│   ├── App.test.js      # Component tests
+│   ├── setupTests.js    # Test configuration
+│   └── reportWebVitals.js  # Performance monitoring
+├── package.json         # Dependencies and scripts
+├── package-lock.json    # Locked dependency versions
+├── .gitignore          # Git ignore rules
+└── README.md           # This file
+```
+
+## Technologies Used
+
+- **React 19.2.5**: UI library for building the interface
+- **React Scripts 5.0.1**: Build tooling and development server
+- **CSS Variables**: For dynamic theming
+- **React Hooks**: useState, useMemo for state management
+- **Testing Library**: For component testing
+
+## Data Organization
+
+The study material is organized into three main datasets within `App.js`:
+
+1. **CARDS**: 72 flashcards across 6 domains
+2. **QUIZ**: 40 multiple-choice questions with explanations
+3. **ANTI**: 30 anti-patterns with correct approaches
+
+Each domain has a unique color scheme for visual identification.
+
+## Study Tips
+
+1. Start with flashcards to learn core concepts
+2. Use domain filters to focus on weaker areas
+3. Mark cards as "Review again" to create a custom study queue
+4. Take the practice quiz to test your knowledge
+5. Review anti-patterns to avoid common mistakes
+6. Aim for 72%+ on the quiz before taking the actual exam
+
+## Browser Support
+
+The application supports:
+- Chrome (last version)
+- Firefox (last version)
+- Safari (last version)
+- Edge (last version)
+
+For production builds:
+- Modern browsers with >0.2% market share
+- Excludes dead browsers and Opera Mini
+
+## Troubleshooting
+
+### Port 3000 is already in use
+
+If you see an error about port 3000 being in use, you can:
+- Kill the process using port 3000
+- Set a different port: `PORT=3001 npm start`
+
+### Module not found errors
+
+Try deleting `node_modules` and reinstalling:
+
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### Build fails
+
+Ensure you have enough disk space and try:
+
+```bash
+npm run build -- --max_old_space_size=4096
+```
+
+## Contributing
+
+When contributing to this project:
+1. Ensure all content is verified against official Claude documentation
+2. Maintain consistent formatting for flashcards and quiz questions
+3. Test thoroughly before committing changes
+4. Follow the existing code style and component structure
 
 ## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- [Create React App Documentation](https://facebook.github.io/create-react-app/docs/getting-started)
+- [React Documentation](https://react.dev/)
+- [Claude API Documentation](https://docs.anthropic.com/)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## License
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is for educational purposes.
